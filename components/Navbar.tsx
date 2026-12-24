@@ -11,6 +11,27 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Reset the menu when the viewport crosses into the desktop layout (matches the
+  // 768px breakpoint in globals.css), so it doesn't reappear when narrowed again.
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onChange = (e: MediaQueryListEvent) => { if (e.matches) setMobileOpen(false) }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false)
+        document.getElementById('nav-toggle')?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mobileOpen])
+
   const close = () => setMobileOpen(false)
 
   return (
@@ -25,11 +46,19 @@ export default function Navbar() {
           <li><a href="#portfolio">Track Record</a></li>
           <li><a href="#contact" className="nav-cta">Get An Offer</a></li>
         </ul>
-        <button className="hamburger" aria-label="Toggle menu" onClick={() => setMobileOpen(v => !v)}>
-          <span /><span /><span />
+        <button
+          id="nav-toggle"
+          type="button"
+          className="hamburger"
+          aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMobileOpen(v => !v)}
+        >
+          <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
         </button>
       </div>
-      <div className={`mobile-menu${mobileOpen ? ' open' : ''}`}>
+      <div id="mobile-menu" className={`mobile-menu${mobileOpen ? ' open' : ''}`}>
         <a href="#about" onClick={close}>About</a>
         <a href="#what-we-buy" onClick={close}>What We Buy</a>
         <a href="#portfolio" onClick={close}>Track Record</a>

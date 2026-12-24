@@ -140,6 +140,7 @@ h3 {
   color: var(--text-secondary);
   transition: color 0.2s;
   letter-spacing: 0.2px;
+  white-space: nowrap;
 }
 .nav-links a:hover { color: var(--text-primary); }
 .nav-cta {
@@ -675,6 +676,9 @@ h3 {
 #before-after {
   padding: var(--section-pad) 0;
   background: var(--bg-mid);
+  /* Cards slide in from x:±40px; clip that offset at the section edge so it
+     can't widen the page on narrow screens (clip, unlike hidden, adds no scroller). */
+  overflow-x: clip;
 }
 .ba-subhead {
   color: var(--text-secondary);
@@ -949,9 +953,16 @@ footer {
   .proof-stat:nth-child(3) { border-top: 1px solid var(--border); }
   .proof-stat:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
 }
-@media (max-width: 600px) {
+/* Collapse the nav before the inline links run out of room (they need ~653px,
+   which wrapped and squeezed the links/CTA between 601px and ~725px). */
+@media (max-width: 767px) {
   .nav-links { display: none; }
   .hamburger { display: flex; }
+}
+@media (min-width: 768px) {
+  .mobile-menu.open { display: none; }
+}
+@media (max-width: 600px) {
   .hero-cards { flex-direction: column; }
   .form-row { grid-template-columns: 1fr; }
   .proof-inner { grid-template-columns: 1fr; }

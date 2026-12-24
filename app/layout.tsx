@@ -34,7 +34,7 @@ const josefin = Josefin_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.topshelfacquisitions.com'),
   title: {
-    default: 'Top Shelf Acquisitions | Tampa Bay Real Estate Investments',
+    default: 'We Buy Houses & Land in Tampa Bay | Top Shelf Acquisitions',
     template: '%s | Top Shelf Acquisitions',
   },
   description: 'Top Shelf Acquisitions buys single family homes and vacant land across the Tampa Bay area. Fast cash closings, fair offers, zero fees or commissions. 99+ deals closed.',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Top Shelf Acquisitions' }],
   openGraph: {
-    title: 'Top Shelf Acquisitions | Tampa Bay Real Estate Investments',
+    title: 'We Buy Houses & Land in Tampa Bay | Top Shelf Acquisitions',
     description: 'We buy single family homes and vacant land across Tampa Bay. Fast cash closings, fair offers, no fees.',
     url: 'https://www.topshelfacquisitions.com',
     siteName: 'Top Shelf Acquisitions',
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Top Shelf Acquisitions | Tampa Bay Real Estate Investments',
+    title: 'We Buy Houses & Land in Tampa Bay | Top Shelf Acquisitions',
     description: 'We buy single family homes and vacant land across Tampa Bay. Fast cash closings, fair offers, no fees.',
     images: ['/icon.png'],
   },
