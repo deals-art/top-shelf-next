@@ -12,6 +12,7 @@ import Footer from '@/components/Footer'
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Top Shelf Acquisitions', url: 'https://www.topshelfacquisitions.com/', image: 'https://www.topshelfacquisitions.com/logo-script.png', telephone: '+1-239-910-7746', email: 'info@topshelfacquisitions.com', address: { '@type': 'PostalAddress', streetAddress: '921 N Central Ave #411', addressLocality: 'Tampa', addressRegion: 'FL', postalCode: '33602', addressCountry: 'US' }, areaServed: { '@type': 'Place', name: 'Tampa Bay, Florida' } }) }} />
       <Navbar />
       <Hero />
       <ProofBar />

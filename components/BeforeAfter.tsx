@@ -77,7 +77,7 @@ function RoomPair({ name, slug, index }: { name: string; slug: string; index: nu
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease }}
         >
-          <ParallaxCard label="Before" src={`/${slug}-before.jpg`} y={y} />
+          <ParallaxCard name={name} label="Before" src={`/${slug}-before.jpg`} y={y} />
         </motion.div>
 
         <motion.div
@@ -96,14 +96,14 @@ function RoomPair({ name, slug, index }: { name: string; slug: string; index: nu
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease, delay: 0.25 }}
         >
-          <ParallaxCard label="After" src={`/${slug}-after.jpg`} y={y} highlight />
+          <ParallaxCard name={name} label="After" src={`/${slug}-after.jpg`} y={y} highlight />
         </motion.div>
       </div>
     </div>
   )
 }
 
-function ParallaxCard({ label, src, y, highlight }: { label: string; src: string; y: any; highlight?: boolean }) {
+function ParallaxCard({ name, label, src, y, highlight }: { name: string; label: string; src: string; y: any; highlight?: boolean }) {
   return (
     <motion.div
       className="ba-card"
@@ -112,7 +112,9 @@ function ParallaxCard({ label, src, y, highlight }: { label: string; src: string
     >
       <motion.img
         src={src}
-        alt={label}
+        alt={`${name} ${label.toLowerCase()} renovation`}
+        loading="lazy"
+        decoding="async"
         whileHover={{ scale: 1.05 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
         style={{ y }}
