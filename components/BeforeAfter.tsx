@@ -110,15 +110,18 @@ function ParallaxCard({ name, label, src, y, highlight }: { name: string; label:
       whileHover={{ y: -6 }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
     >
-      <motion.img
-        src={src}
-        alt={`${name} ${label.toLowerCase()} renovation`}
-        loading="lazy"
-        decoding="async"
-        whileHover={{ scale: 1.05 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        style={{ y }}
-      />
+      <picture style={{ display: 'contents' }}>
+        <source type="image/webp" srcSet={`${src.replace('.jpg', '-600.webp')} 600w, ${src.replace('.jpg', '-1200.webp')} 1200w`} sizes="(max-width: 768px) 100vw, 50vw" />
+        <motion.img
+          src={src}
+          alt={`${name} ${label.toLowerCase()} renovation`}
+          loading="lazy"
+          decoding="async"
+          whileHover={{ scale: 1.05 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          style={{ y }}
+        />
+      </picture>
       <div className="ba-card-vignette" />
       <span className={`ba-card-label ${highlight ? 'is-after' : ''}`}>{label}</span>
     </motion.div>
