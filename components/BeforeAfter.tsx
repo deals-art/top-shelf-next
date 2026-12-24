@@ -29,6 +29,7 @@ export default function BeforeAfter() {
         >
           <p className="section-eyebrow">Our Work</p>
           <h2>From Distressed to Delivered.</h2>
+          <p style={{ marginTop: 16, color: 'var(--text-secondary)' }}>Before-and-after views of a Pinellas Park home’s exterior and living spaces.</p>
         </motion.div>
 
         <div className="ba-rooms">
