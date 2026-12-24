@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react'
 import 'leaflet/dist/leaflet.css'
 import type { Map as LeafletMap } from 'leaflet'
-import { deals, TOTAL_DEALS } from '@/data/deals'
+import { deals } from '@/data/deals'
 
 export default function DealMap({ onCountReady }: { onCountReady: (n: number) => void }) {
   const mapRef = useRef<LeafletMap | null>(null)
@@ -74,7 +74,7 @@ export default function DealMap({ onCountReady }: { onCountReady: (n: number) =>
       marker.addTo(map)
     })
 
-    onCountReady(TOTAL_DEALS)
+    onCountReady(deals.length)
   }, [onCountReady])
 
   return <div ref={containerRef} id="deal-map" />

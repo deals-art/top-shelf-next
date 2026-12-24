@@ -46,7 +46,7 @@ export default function About() {
             <p className="section-eyebrow">Meet the Owner</p>
             <h2 className="meet-h2">Hi, I&apos;m <span className="teal">Sean</span>.</h2>
 
-            <p>I moved to Tampa in 2023 and started <strong>Top Shelf Acquisitions</strong>. We specialize in helping Tampa Bay realtors and their sellers navigate any difficult situation — probate, divorce, inheritance, fixer-uppers, distressed properties, or sellers who simply need speed and privacy.</p>
+            <p>I formed <strong>Top Shelf Acquisitions</strong> in 2022 and moved to Tampa in 2023. We specialize in helping Tampa Bay realtors and their sellers navigate any difficult situation — probate, divorce, inheritance, fixer-uppers, distressed properties, or sellers who simply need speed and privacy.</p>
 
             <p>Over <span className="meet-stat">100 transactions</span> later, I&apos;m still focused on the same thing every day: giving agents a trusted partner for their hardest cases.</p>
 

@@ -9,7 +9,7 @@ export interface Deal {
 export const deals: Deal[] = [
   {
     "address": "5425 Drinkard Dr, New Port Richey, FL 34653",
-    "date": "12/22/2022",
+    "date": "12/23/2022",
     "lat": 28.2381166,
     "lng": -82.711118
   },

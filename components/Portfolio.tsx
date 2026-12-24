@@ -49,7 +49,7 @@ export default function Portfolio() {
       <div className="map-wrapper">
         <div className="map-overlay-stat">
           <span ref={counterRef} className="map-stat-val">{displayCount || '—'}</span>
-          <span className="map-stat-lbl">Closed Deals</span>
+          <span className="map-stat-lbl">Closed Deal Records</span>
         </div>
         <DealMap onCountReady={setDealCount} />
       </div>
