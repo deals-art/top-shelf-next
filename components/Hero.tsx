@@ -21,9 +21,10 @@ export default function Hero() {
           </motion.p>
           <motion.h1
           style={{ fontSize: 'clamp(42px, 5.4vw, 82px)' }}
-            initial={{ opacity: 0, y: 60, scale: 0.97 }}
+            // LCP element: render in its final state from the server HTML
+            // (no opacity:0 fade-in gated on hydration).
+            initial={false}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1.0, delay: 0.4, ease }}
           >
             We Buy <span className="teal">Houses &amp; Land</span><br />in Tampa Bay.
           </motion.h1>

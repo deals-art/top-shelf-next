@@ -1,8 +1,30 @@
 import type { Metadata } from 'next'
 
+const title = 'Privacy Policy'
+const description = 'Privacy Policy for Top Shelf Acquisitions LLC, including how we handle SMS/text messaging consent.'
+// Root layout's title.template does not apply to openGraph/twitter titles,
+// so use the same rendered string as the document <title>.
+const socialTitle = `${title} | Top Shelf Acquisitions`
+
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Privacy Policy for Top Shelf Acquisitions LLC, including how we handle SMS/text messaging consent.',
+  title,
+  description,
+  // openGraph/twitter are shallow-replaced, so restate the root layout's site-wide fields.
+  openGraph: {
+    title: socialTitle,
+    description,
+    url: '/privacy',
+    siteName: 'Top Shelf Acquisitions',
+    images: [{ url: '/icon.png', width: 512, height: 512, alt: 'Top Shelf Acquisitions' }],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: socialTitle,
+    description,
+    images: ['/icon.png'],
+  },
 }
 
 export default function PrivacyPage() {

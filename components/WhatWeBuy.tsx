@@ -49,6 +49,7 @@ export default function WhatWeBuy() {
               <h3>{card.title}</h3>
               <p>{card.desc}</p>
               <ul>{card.items.map(item => <li key={item}>{item}</li>)}</ul>
+              <a href={i === 0 ? '/sell-house-tampa' : '/sell-land-tampa'} style={{ color: 'var(--teal)', display: 'inline-block', marginTop: 16 }}>{i === 0 ? 'Selling a house in Tampa Bay' : 'Selling land in Tampa Bay'} →</a>
             </motion.div>
           ))}
         </div>
