@@ -68,8 +68,8 @@ export default function PrivacyPage() {
 
         <Section heading="Information We Collect">
           When you submit our contact form, we collect the information you provide, which may include your
-          name, email address, property address, property type, and any details you share about your
-          situation. The contact form does not collect phone numbers.
+          name, email address, phone number, property address, property type, and any details you share about your
+          situation.
           <br />
           <br />
           If you contact us by phone, text message, or another channel outside this website, we may also
